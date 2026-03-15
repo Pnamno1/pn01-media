@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Pnam Media</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+margin:0;
+}
+
+header{
+background:#020617;
+padding:20px;
+text-align:center;
+font-size:32px;
+font-weight:bold;
+}
+
+.contact{
+text-align:center;
+background:#111827;
+padding:10px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:30px;
+}
+
+.service{
+background:#1e293b;
+padding:20px;
+margin:15px 0;
+border-radius:10px;
+}
+
+.price{
+color:#22c55e;
+font-weight:bold;
+}
+
+button{
+background:#ec4899;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+.online{
+position:fixed;
+top:10px;
+right:20px;
+background:#22c55e;
+padding:6px 12px;
+border-radius:8px;
+font-size:14px;
+}
+
+.chatbtn{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#22c55e;
+}
+
+.zalo{
+position:fixed;
+bottom:80px;
+right:20px;
+background:#0068ff;
+padding:10px 20px;
+border-radius:8px;
+text-decoration:none;
+color:white;
+}
+
+#chatbox{
+position:fixed;
+bottom:130px;
+right:20px;
+width:320px;
+background:#020617;
+border-radius:10px;
+display:none;
+flex-direction:column;
+}
+
+#messages{
+height:250px;
+overflow:auto;
+padding:10px;
+font-size:14px;
+}
+
+.chatinput{
+display:flex;
+}
+
+.chatinput input{
+flex:1;
+padding:10px;
+border:none;
+}
+
+.send{
+background:#22c55e;
+border:none;
+padding:10px;
+color:white;
+}
+
+.qr{
+text-align:center;
+margin-top:10px;
+display:none;
+}
+
+.qr img{
+width:200px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#020617;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Pnam Media</header>
+
+<div class="online" id="onlineCount"></div>
+
+<div class="contact">
+Liên hệ: <a href="tel:0866359460" style="color:#22c55e;">0866359460</a>
+</div>
+
+<div class="container">
+
+<h2>Dịch vụ TikTok</h2>
+
+<div class="service">
+<h3>Hỗ trợ kháng nghị tài khoản</h3>
+<p class="price">800.000 VNĐ</p>
+<button onclick="openChat()">Liên hệ</button>
+</div>
+
+<div class="service">
+<h3>Mở LIVE TikTok</h3>
+<p class="price">600.000 VNĐ</p>
+<button onclick="openChat()">Liên hệ</button>
+</div>
+
+<h2>Dịch vụ Facebook</h2>
+
+<div class="service">
+<h3>Kháng nghị tài khoản Facebook</h3>
+<p class="price">700.000 VNĐ</p>
+<button onclick="openChat()">Liên hệ</button>
+</div>
+
+<div class="service">
+<h3>Mở khóa quảng cáo Facebook</h3>
+<p class="price">900.000 VNĐ</p>
+<button onclick="openChat()">Liên hệ</button>
+</div>
+
+</div>
+
+<a class="zalo" href="https://zalo.me/0866359460" target="_blank">
+Chat Zalo
+</a>
+
+<button class="chatbtn" onclick="openChat()">Chat</button>
+
+<div id="chatbox">
+
+<div id="messages">
+Bot: Xin chào 👋<br>
+Chào mừng bạn đến với Pnam Media.<br>
+Bạn cần hỗ trợ TikTok hay Facebook?
+</div>
+
+<div class="chatinput">
+<input id="userInput" placeholder="Nhập tin nhắn...">
+<button class="send" onclick="sendMessage()">Gửi</button>
+</div>
+
+<div class="qr" id="paymentQR">
+<p>Quét QR để thanh toán</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PNAM-MEDIA">
+</div>
+
+</div>
+
+<footer>© 2026 Pnam Media</footer>
+
+<script>
+
+function openChat(){
+document.getElementById("chatbox").style.display="flex";
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+
+var input=document.getElementById("userInput");
+
+input.addEventListener("keypress",function(e){
+if(e.key==="Enter"){
+sendMessage();
+}
+});
+
+});
+
+function sendMessage(){
+
+var input=document.getElementById("userInput");
+var msg=input.value.trim();
+
+if(msg==="") return;
+
+var messages=document.getElementById("messages");
+
+messages.innerHTML += "<br><b>Bạn:</b> "+msg;
+
+var text=msg.toLowerCase();
+
+var reply="";
+
+if(text.includes("tiktok")){
+reply="Bot: Bạn vui lòng gửi username TikTok để chúng tôi kiểm tra.";
+}
+
+else if(text.includes("facebook") || text.includes("fb")){
+reply="Bot: Bạn vui lòng gửi username Facebook.";
+}
+
+else if(text.includes("@")){
+reply="Bot: Đã nhận username. Nếu bạn muốn đặt dịch vụ hãy nhập: đặt";
+}
+
+else if(text.includes("đặt")){
+reply="Bot: Để bắt đầu dịch vụ vui lòng thanh toán.";
+document.getElementById("paymentQR").style.display="block";
+}
+
+else{
+reply="Bot: Bạn cần hỗ trợ TikTok hay Facebook?";
+}
+
+messages.innerHTML += "<br>"+reply+"<br>";
+
+input.value="";
+messages.scrollTop=messages.scrollHeight;
+
+}
+
+/* random online */
+
+function randomOnline(){
+var n=Math.floor(Math.random()*20)+5;
+document.getElementById("onlineCount").innerHTML="👥 "+n+" khách đang online";
+}
+
+setInterval(randomOnline,3000);
+randomOnline();
+
+</script>
+
+</body>
+</html>
